@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Folio · Resource index</title>
+<style>
+    [hidden] {
+        display: none !important
+    }
+
+    h1 {
+        overflow-wrap: anywhere
+    }
+
+    section>div {
+        max-width: 100%
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #f7f8f5;
+        color: #212f2b;
+        font: 14px/1.5 system-ui, sans-serif
+    }
+
+    main,
+    header {
+        width: min(1180px, 93%);
+        margin: auto
+    }
+
+    header,
+    .bar,
+    footer,
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 10px
+    }
+
+    header {
+        padding: 22px 0;
+        border-bottom: 1px solid #dde2dc
+    }
+
+    strong {
+        font: bold 27px Georgia;
+        letter-spacing: -1px
+    }
+
+    svg {
+        width: 35px
+    }
+
+    i {
+        flex: 1
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #dce2dc;
+        background: white;
+        padding: 9px 13px;
+        border-radius: 9px;
+        min-width: 0
+    }
+
+    button,
+    select {
+        cursor: pointer;
+        font-weight: 500
+    }
+
+    button:hover,
+    select:hover {
+        background: #edf3ee
+    }
+
+    button.primary,
+    .active,
+    .primary:hover,
+    .active:hover {
+        background: #175947;
+        color: white;
+        border-color: #175947
+    }
+
+    .primary:hover {
+        background: #103f32
+    }
+
+    h1 {
+        font: normal clamp(34px, 5vw, 50px) Georgia;
+        letter-spacing: -1.6px;
+        margin: 0
+    }
+
+    small,
+    p,
+    footer,
+    .quiet {
+        color: #62716a
+    }
+
+    p {
+        margin: 7px 0
+    }
+
+    section {
+        margin: 45px 0 26px
+    }
+
+    .bar {
+        flex-wrap: wrap
+    }
+
+    nav {
+        display: flex;
+        gap: 7px;
+        overflow: auto;
+        padding: 5px 0 14px
+    }
+
+    nav button {
+        white-space: nowrap;
+        border-radius: 30px
+    }
+
+    nav span {
+        margin-left: 7px;
+        opacity: .75;
+        font-size: 12px
+    }
+
+    #newTable {
+        border-style: dashed;
+        background: transparent
+    }
+
+    article,
+    dialog {
+        background: white;
+        border: 1px solid #dfe4de;
+        border-radius: 16px;
+        box-shadow: 0 4px 14px #12271b05;
+        overflow: hidden
+    }
+
+    article .bar,
+    footer {
+        padding: 17px 20px
+    }
+
+    #q {
+        flex: 1;
+        min-width: 190px
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        table-layout: fixed;
+        text-align: left
+    }
+
+    th,
+    td {
+        padding: 19px 20px;
+        border-block: 1px solid #e8ebe6;
+        overflow-wrap: anywhere
+    }
+
+    th {
+        background: #f6f8f5;
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+        font-size: 11px;
+        color: #637069;
+        padding-block: 12px
+    }
+
+    th:first-child {
+        width: 27%
+    }
+
+    th:nth-child(2) {
+        width: 40%
+    }
+
+    tr:hover {
+        background: #fbfcfa
+    }
+
+    a {
+        color: #146551;
+        text-decoration: none;
+        flex: 1;
+        font-size: 13px
+    }
+
+    a:hover {
+        text-decoration: underline
+    }
+
+    .quiet {
+        padding: 6px 9px;
+        font-size: 12px
+    }
+
+    .badge {
+        background: #eeebff;
+        color: #6250a4;
+        font: bold 10px system-ui;
+        padding: 12px 5px;
+        border-radius: 9px;
+        min-width: 42px;
+        text-align: center
+    }
+
+    .pdf {
+        background: #ffede6;
+        color: #ac4824
+    }
+
+    .web {
+        background: #e0f4eb;
+        color: #176a53
+    }
+
+    small {
+        display: block;
+        margin-top: 4px
+    }
+
+    dialog {
+        width: min(465px, 95%);
+        padding: 24px;
+        overflow: auto
+    }
+
+    dialog::backdrop {
+        background: #10251e55;
+        backdrop-filter: blur(3px)
+    }
+
+    label {
+        display: block;
+        margin: 14px 0;
+        font-weight: 600
+    }
+
+    label>* {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        font-weight: 400
+    }
+
+    h2 {
+        margin: 0;
+        font: 27px Georgia
+    }
+
+    #del {
+        color: #af413a
+    }
+
+    #msg {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #163e33;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 12px
+    }
+
+    footer {
+        font-size: 13px
+    }
+
+    body>main>p {
+        font-size: 13px;
+        margin: 16px 4px
+    }
+
+    button:disabled {
+        opacity: .4;
+        cursor: default
+    }
+
+    #warning {
+        color: #a32a19
+    }
+
+    @media(max-width:700px) {
+        thead {
+            display: none
+        }
+
+        table,
+        tbody,
+        tr,
+        td {
+            display: block
+        }
+
+        td {
+            border: none;
+            padding: 6px 15px
+        }
+
+        tr {
+            padding: 10px 0;
+            border-block: 1px solid #eee
+        }
+
+        section {
+            margin: 24px 0
+        }
+
+        article .bar {
+            padding: 12px
+        }
+
+        header button,
+        footer button {
+            padding: 7px;
+            font-size: 12px
+        }
+
+        footer {
+            padding: 12px
+        }
+
+        #q {
+            flex-basis: 100%
+        }
+    }
+</style>
+<main>
+    <header><svg viewBox="0 0 36 36" fill="#195947">
+            <rect width="36" height="36" rx="10" />
+            <path fill="#d5f6b0" d="M7 10H29L25 15H7ZM7 18H23L19 23H7ZM7 26H16L13 30H7Z" />
+        </svg><strong>Folio</strong><i></i><button id=backup>Export backup</button><button
+            id=restore>Import</button><input hidden type=file id=upload accept=".json"></header>
+    <section class=bar>
+        <div>
+            <h1 id=heading>All resources</h1>
+            <p id=stats></p>
+        </div><i></i><button id=manage hidden>Manage table</button><button class=primary id=add>＋ Add resource</button>
+    </section>
+    <nav id=tabs></nav>
+    <p id=warning></p>
+    <article>
+        <div class=bar><input id=q type=search placeholder="Search names, URLs and descriptions…"
+                aria-label=Search><select id=kind aria-label="Resource type">
+                <option>All types</option>
+                <option>Local files</option>
+                <option>Web links</option>
+            </select><select id=sort aria-label=Sort>
+                <option>Newest first</option>
+                <option>Name A–Z</option>
+                <option>Name Z–A</option>
+            </select></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name / Topic</th>
+                    <th>URL</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody id=rows></tbody>
+        </table>
+        <footer><span id=count></span><i></i><button id=prev>Previous</button><button id=next>Next</button></footer>
+    </article>
+    <p>Saved in this browser. Export a backup before moving Folio or clearing browser data.</p>
+    <p>If a file won’t open, click Copy and paste the address into a new tab.</p>
+</main>
+<dialog id=box>
+    <form id=form>
+        <h2 id=titleBox></h2><label id=groupLabel>Table<select id=group></select></label><label><span
+                id=nameLabel></span><input required id=topic maxlength=200></label>
+        <div id=fields><label>URL or Windows path<input id=link
+                    placeholder="https://… or C:\Users\HP\Downloads\…"></label><label>Description<textarea rows=3
+                    id=desc></textarea></label></div>
+        <div class=row><button type=button id=del>Delete</button><i></i><button type=button
+                id=cancel>Cancel</button><button class=primary>Save</button></div>
+    </form>
+</dialog>
+<div hidden id=msg role=status></div>
+<script>
+    const $ = id => document.getElementById(id), key = 'folio.index.v1', el = (tag, s, c = '') => {let n = document.createElement(tag); n.textContent = s; n.className = c; return n}
+    let db = {tables: ['Courses', 'Projects'], items: [{t: 'MCA', n: 'MCS-224', u: 'file:///C:/Users/u1/Downloads/book.pdf', d: ' textbook'}, {t: 'Projects', n: 'Pinboard', u: 'file:///C:/Users/U1/Downloads/Pinboard.html', d: 'Local task board'}]}, current = '', page = 0, timer
+    try {db = JSON.parse(localStorage.getItem(key)) || db} catch {$('warning').textContent = 'Storage unavailable. Export your changes before closing.'}
+    function toast(s) {clearTimeout(timer); $('msg').textContent = s; $('msg').hidden = false; timer = setTimeout(() => $('msg').hidden = true, 2200)}
+    function url(s) {
+        s = s.trim().replace(/^"(.*)"$/, '$1').trim()
+        if (/^[a-z]:[\\/]/i.test(s)) s = 'file:///' + s.slice(0, 2) + s.slice(2).replaceAll('\\', '/').split('/').map(encodeURIComponent).join('/')
+        if (!s.includes('://') && /^[\w-]+(\.[\w-]+)+(\/|$)/.test(s)) s = 'https://' + s
+        let x = new URL(s)
+        if (!['file:', 'https:', 'http:'].includes(x.protocol) || x.protocol === 'file:' && x.hostname) throw Error()
+        return x.href
+    }
+    function save() {try {localStorage.setItem(key, JSON.stringify(db))} catch {$('warning').textContent = 'Changes are in memory only. Export before closing.'} $('box').close(); render()}
+    async function copy(s) {try {await navigator.clipboard.writeText(s); toast('Address copied')} catch {prompt('Press Ctrl+C to copy', s)} }
+    function selectTable(t) {current = t; $('q').value = ''; $('kind').selectedIndex = page = 0; render()}
+    function render() {
+        let tabs = $('tabs'), rows = $('rows'); tabs.replaceChildren(); rows.replaceChildren()
+        $('heading').textContent = current || 'All resources'; $('manage').hidden = !current
+        let counts = new Map()
+        for (let r of db.items) counts.set(r.t, (counts.get(r.t) || 0) + 1)
+        for (let t of ['', ...db.tables]) {let b = el('button', t || 'All resources', current === t ? 'active' : ''); b.append(el('span', t ? counts.get(t) || 0 : db.items.length)); b.onclick = () => selectTable(t); tabs.append(b)}
+        let plus = el('button', '＋ New table'); plus.id = 'newTable'; plus.onclick = () => edit(true); tabs.append(plus)
+        let list = db.items.filter(r => !current || r.t === current)
+        $('stats').textContent = list.length + ' resources' + (current ? '' : ' across ' + db.tables.length + ' tables')
+        let k = $('kind').selectedIndex, s = $('sort').selectedIndex
+        list = list.filter(r => (!k || r.u.startsWith('file:') === (k === 1)) && [r.n, r.t, r.u, r.d].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))
+        if (s) list.sort((a, b) => a.n.localeCompare(b.n, undefined, {numeric: true}) * (s === 1 ? 1 : -1))
+        page = Math.max(0, Math.min(page, Math.ceil(list.length / 25) - 1))
+        let start = page * 25, end = Math.min(start + 25, list.length)
+        for (let r of list.slice(start, end)) {
+            let tr = rows.insertRow(), cells = [0, 1, 2].map(() => {let d = el('div', '', 'row'); tr.insertCell().append(d); return d})
+            let ext = r.u.startsWith('file:') ? (new URL(r.u).pathname.match(/\.([a-z0-9]{1,5})$/i)?.[1] || 'file').toUpperCase() : 'WEB'
+            let name = el('div', ''); name.append(el('b', r.n), el('small', r.t)); cells[0].append(el('span', ext, 'badge ' + ext.toLowerCase()), name)
+            let a = el('a', r.u); a.href = r.u; a.target = '_blank'; a.rel = 'noopener noreferrer'
+            let c = el('button', 'Copy', 'quiet'); c.onclick = () => copy(r.u); cells[1].append(a, c)
+            let e = el('button', 'Edit', 'quiet'); e.onclick = () => edit(false, r); cells[2].append(el('span', r.d || '—'), el('i', ''), e)
+        }
+        if (!list.length) {let td = rows.insertRow().insertCell(); td.colSpan = 3; td.textContent = 'No resources here. Change the filters or add a resource.'}
+        $('count').textContent = list.length ? (start + 1) + '–' + end + ' of ' + list.length : '0 results'; $('prev').disabled = !page; $('next').disabled = end === list.length
+    }
+    function edit(table, r) {
+        let old = table ? current : r, topic = $('topic'), group = $('group')
+        $('titleBox').textContent = table ? (r ? 'Manage table' : 'New table') : (r ? 'Edit resource' : 'Add resource')
+        $('nameLabel').textContent = table ? 'Table name' : 'Name / Topic'
+        $('fields').hidden = $('groupLabel').hidden = table
+        group.replaceChildren(...db.tables.map(t => new Option(t, t))); group.value = r?.t || current || db.tables[0]
+        topic.value = table ? (r ? current : '') : r?.n || ''; $('link').value = r?.u || ''; $('desc').value = r?.d || ''
+        $('del').hidden = !r || (table && db.tables.length === 1)
+        $('del').onclick = () => {
+            if (table && db.items.some(x => x.t === current)) return alert('Move the resources to another table first.')
+            if (!confirm('Remove this ' + (table ? 'empty table' : 'entry') + ' from Folio?')) return
+            if (table) {db.tables = db.tables.filter(t => t !== current); current = ''} else db.items = db.items.filter(x => x !== r)
+            save()
+        }
+        $('form').onsubmit = event => {
+            event.preventDefault(); let n = topic.value.trim()
+            if (!n) return alert('Enter a name.')
+            if (table) {
+                if (['All resources', ...db.tables.filter(t => !r || t !== old)].some(t => t.toLowerCase() === n.toLowerCase())) return alert('Choose a different table name.')
+                if (r) {db.tables[db.tables.indexOf(old)] = n; db.items.forEach(x => {if (x.t === old) x.t = n})} else db.tables.push(n)
+                current = n
+            } else {
+                let u; try {u = url($('link').value)} catch {return alert('Enter a local file path or a valid HTTP or HTTPS link.')}
+                let data = {n, u, t: group.value, d: $('desc').value.trim()}
+                if (r) Object.assign(r, data); else db.items.unshift(data)
+                if (current) current = data.t
+            }
+            page = 0; $('q').value = ''; $('kind').selectedIndex = 0; save()
+        }
+        $('box').showModal(); topic.focus()
+    }
+    $('add').onclick = () => edit(false); $('manage').onclick = () => edit(true, true); $('cancel').onclick = () => $('box').close()
+    for (let id of ['q', 'kind', 'sort']) $(id).oninput = () => {page = 0; render()}
+    for (let id of ['prev', 'next']) $(id).onclick = () => {page += id === 'prev' ? -1 : 1; render(); scrollTo(0, 0)}
+    $('backup').onclick = () => {let a = el('a', ''); a.download = 'Folio-backup.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], {type: 'application/json'})); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)}
+    $('restore').onclick = () => $('upload').click()
+    $('upload').onchange = async e => {
+        let f = e.target.files[0]; if (!f) return; e.target.value = ''
+        try {
+            let b = JSON.parse(await f.text())
+            if (!Array.isArray(b.tables) || !b.tables.length || !b.tables.every(t => typeof t === 'string' && t.trim()) || new Set(b.tables).size !== b.tables.length || !Array.isArray(b.items) || !b.items.every(r => b.tables.includes(r.t) && typeof r.n === 'string' && typeof r.d === 'string' && url(r.u) === r.u)) throw Error()
+            if (confirm('Replace the current index with ' + b.items.length + ' resources from this backup?')) {db = b; selectTable(''); save()}
+        } catch {alert('Invalid Folio backup.')}
+    }
+    render()
+</script>
+
+</html>
