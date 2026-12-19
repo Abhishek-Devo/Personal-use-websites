@@ -401,7 +401,7 @@
 <div hidden id=msg role=status></div>
 <script>
     const $ = id => document.getElementById(id), key = 'folio.index.v1', el = (tag, s, c = '') => {let n = document.createElement(tag); n.textContent = s; n.className = c; return n}
-    let db = {tables: ['Courses', 'Projects'], items: [{t: 'MCA', n: 'MCS-224', u: 'file:///C:/Users/u1/Downloads/book.pdf', d: ' textbook'}, {t: 'Projects', n: 'Pinboard', u: 'file:///C:/Users/U1/Downloads/Pinboard.html', d: 'Local task board'}]}, current = '', page = 0, timer
+    let db = {tables: ['Courses', 'Projects'], items: [{t: 'BCOM', n: 'BCS-202', u: 'file:///C:/Users/u1/book.pdf', d: ' textbook'}, {t: 'Projects', n: 'Pinboard', u: 'file:///C:/Users/U1/Pinboard.html', d: 'Local task board'}]}, current = '', page = 0, timer
     try {db = JSON.parse(localStorage.getItem(key)) || db} catch {$('warning').textContent = 'Storage unavailable. Export your changes before closing.'}
     function toast(s) {clearTimeout(timer); $('msg').textContent = s; $('msg').hidden = false; timer = setTimeout(() => $('msg').hidden = true, 2200)}
     function url(s) {
